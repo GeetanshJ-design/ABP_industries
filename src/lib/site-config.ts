@@ -514,6 +514,15 @@ export const MATERIAL_OPTIONS = [
 
 export const STICKER_SHOWCASE_ITEMS = [
   {
+    id: "stk-00",
+    title: "3D Floating Multi-Layer Emblems",
+    category: "Signature Collection",
+    description:
+      "Raised obsidian, metallic gold, white, and steel-blue 3D silicone emblems engineered for flagship sports & lifestyle shoes.",
+    finish: "Gold / 3D Bevel",
+    image: "/images/stickers/stickers-3d-floating-hero.jpg",
+  },
+  {
     id: "stk-01",
     title: "Athletic Heel & Side-Panel Stickers",
     category: "Sports & Running Footwear",
@@ -524,21 +533,21 @@ export const STICKER_SHOWCASE_ITEMS = [
   },
   {
     id: "stk-02",
-    title: "Striped & Grooved Strap Patches",
-    category: "Slides, Sandals & Slippers",
-    description:
-      "Flexible ribbed rubber stickers with stitch-channel borders suited for EVA, PU, and rubber straps.",
-    finish: "Embossed Matte",
-    image: "/images/stickers/strap-striped-stickers.jpg",
-  },
-  {
-    id: "stk-03",
     title: "Heavy-Duty Crest & Shield Badges",
     category: "Outdoor & Performance Shoes",
     description:
       "Multi-layer moulded rubber badges with sharp geometric ridges built for rugged footwear lines.",
     finish: "Dual Matte / Gloss",
     image: "/images/stickers/sports-shield-badges.jpg",
+  },
+  {
+    id: "stk-03",
+    title: "Striped & Grooved Strap Patches",
+    category: "Slides, Sandals & Slippers",
+    description:
+      "Flexible ribbed rubber stickers with stitch-channel borders suited for EVA, PU, and rubber straps.",
+    finish: "Embossed Matte",
+    image: "/images/stickers/strap-striped-stickers.jpg",
   },
   {
     id: "stk-04",
@@ -557,15 +566,6 @@ export const STICKER_SHOWCASE_ITEMS = [
       "Contoured rubber patches designed to bend cleanly across mesh, knit, and synthetic leather uppers.",
     finish: "Knurled Texture",
     image: "/images/rubber-shoe-sticker.jpg",
-  },
-  {
-    id: "stk-06",
-    title: "Sandal & Daily Slipper Logos",
-    category: "Open Footwear Collections",
-    description:
-      "Low-profile moulded logos offering bold legibility and reliable wear across everyday sandal and slipper lines.",
-    finish: "Two-Tone Satin",
-    image: "/images/sandal-slipper-logos.jpg",
   },
 ];
 

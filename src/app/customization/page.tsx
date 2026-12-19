@@ -9,6 +9,7 @@ import {
 } from "@/lib/site-config";
 import { SectionHeader } from "@/components/SectionHeader";
 import { FadeInSection } from "@/components/MotionPrimitives";
+import { Sticker3DCard } from "@/components/Sticker3DCard";
 
 export const metadata: Metadata = {
   title: "Customization Capabilities — Custom Silicone & Rubber Logos",
@@ -41,10 +42,10 @@ export default function CustomizationPage() {
             </div>
           </div>
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-surface-border bg-white">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-amber-500/25 bg-charcoal-950 shadow-card">
               <Image
-                src="/images/silicone-shoe-logo.jpg"
-                alt="Custom moulded 3D silicone logo patches in multiple neutral and steel-blue finishes"
+                src="/images/stickers/stickers-3d-floating-hero.jpg"
+                alt="3D floating multi-layered silicone and rubber footwear branding emblems"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -87,52 +88,34 @@ export default function CustomizationPage() {
         </div>
       </section>
 
-      {/* Custom Sticker Style Gallery */}
-      <section className="border-b border-surface-border bg-surface-subtle py-20">
+      {/* Custom 3D Sticker Style Gallery */}
+      <section className="border-b border-amber-200/10 bg-gradient-to-b from-[#0F1218] to-[#141922] py-20 text-white">
         <div className="container-page">
           <SectionHeader
-            eyebrow="Sticker Showcase"
-            title="Custom Silicone & Rubber Sticker Samples"
-            description="Representative footwear sticker and emblem styles across athletic shoes, sports runners, casual sneakers, sandals, and slippers. We develop custom moulds strictly from buyer-owned or officially authorized brand artwork."
+            eyebrow="Interactive 3D Sticker Showcase"
+            title="Custom Silicone & Rubber 3D Sticker Samples"
+            description="Hover over any design for an interactive 3D preview. We develop custom moulds strictly from buyer-owned or officially authorized brand artwork."
+            inverted
           />
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {STICKER_SHOWCASE_ITEMS.map((item, idx) => (
               <FadeInSection key={item.id} delay={idx * 0.04}>
-                <div className="group flex h-full flex-col overflow-hidden rounded-sm border border-surface-border bg-white transition-all hover:border-charcoal-950/20 hover:shadow-card">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-surface-subtle">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-steel-600">
-                        {item.category}
-                      </span>
-                      <span className="rounded-sm bg-surface-subtle px-2 py-0.5 text-[10px] font-medium text-charcoal-700">
-                        {item.finish}
-                      </span>
-                    </div>
-                    <h3 className="mt-2 font-display text-lg font-semibold text-charcoal-950">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-charcoal-600">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
+                <Sticker3DCard
+                  title={item.title}
+                  category={item.category}
+                  description={item.description}
+                  finish={item.finish}
+                  image={item.image}
+                  theme="dark"
+                />
               </FadeInSection>
             ))}
           </div>
 
-          <p className="mt-8 rounded-sm border border-steel-200 bg-white px-5 py-3.5 text-xs leading-relaxed text-charcoal-600">
-            <strong className="text-charcoal-900">OEM &amp; Brand Artwork Policy:</strong>{" "}
-            Images above illustrate unbranded manufacturing capabilities. Custom brand
+          <p className="mt-8 rounded-sm border border-amber-200/20 bg-white/[0.04] px-5 py-3.5 text-xs leading-relaxed text-white/75">
+            <strong className="text-amber-200">OEM &amp; Brand Artwork Policy:</strong>{" "}
+            Images above illustrate unbranded 3D manufacturing capabilities. Custom brand
             stickers and logos are manufactured exclusively against customer-supplied,
             authorized artwork submitted via our RFQ form.
           </p>

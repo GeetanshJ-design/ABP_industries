@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -6,7 +8,9 @@ import {
   CheckCircle2,
   Globe2,
   Layers,
+  MessageCircle,
   PackageCheck,
+  Phone,
   Ruler,
   ShieldCheck,
   SlidersHorizontal,
@@ -18,10 +22,14 @@ import {
   INDUSTRIES_SERVED,
   PRODUCT_CATEGORIES,
   SITE_URL,
+  STICKER_SHOWCASE_ITEMS,
 } from "@/lib/site-config";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ProductCard } from "@/components/ProductCard";
+import { Sticker3DCard } from "@/components/Sticker3DCard";
 import { FadeInSection, HeroEntrance } from "@/components/MotionPrimitives";
+import { buildWhatsappUrl } from "@/lib/env";
+import { buildTelUrl, splitPhoneNumbers } from "@/lib/utils";
 
 const WHY_CHOOSE_US = [
   {
@@ -78,6 +86,23 @@ export default async function HomePage() {
   ]);
 
   const featuredProducts = products.filter((p) => p.featured).slice(0, 4);
+  const phoneNumbers = splitPhoneNumbers(settings.phoneNumber);
+  const whatsappUrl = buildWhatsappUrl(
+    settings.whatsappNumber,
+    "Hello AP Plastic Industries, I would like to enquire about 3D silicone & rubber footwear stickers."
+  );
+
+  // Automatically display user-supplied Shree Balaji photo if placed in public/images/
+  const balajiPhotoCandidates = [
+    "shree-balaji.jpg",
+    "shree-balaji.jpeg",
+    "shree-balaji.png",
+    "shree-balaji.webp",
+  ];
+  const foundBalajiFile = balajiPhotoCandidates.find((file) =>
+    fs.existsSync(path.join(process.cwd(), "public", "images", file))
+  );
+  const balajiBgSrc = foundBalajiFile ? `/images/${foundBalajiFile}` : null;
 
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -101,83 +126,199 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
       />
 
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-charcoal-950 text-white">
+      {/* 1. HERO SECTION (with Shree Balaji devotional aura + 3D sticker showcase) */}
+      <section className="relative overflow-hidden bg-[#121010] text-white">
+        {/* Devotional background layer (photo if supplied, plus serene golden temple mandala aura) */}
         <div className="absolute inset-0">
-          <Image
-            src="/images/hero-footwear.jpg"
-            alt="Precision-moulded 3D silicone branding logo mounted on a modern sneaker upper"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-right opacity-85"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-charcoal-950 via-charcoal-950/90 to-charcoal-950/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/80 via-transparent to-charcoal-950/40" />
+          {balajiBgSrc ? (
+            <Image
+              src={balajiBgSrc}
+              alt="Shree Balaji Maharaj"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center opacity-30"
+            />
+          ) : (
+            <Image
+              src="/images/hero-footwear.jpg"
+              alt="Precision-moulded 3D silicone branding logo mounted on a modern sneaker upper"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-right opacity-25"
+            />
+          )}
+          <div className="pointer-events-none absolute -top-24 left-1/2 h-[640px] w-[640px] -translate-x-1/2 opacity-80 sm:left-[38%] sm:h-[760px] sm:w-[760px]">
+            <Image
+              src="/images/balaji-mandala.svg"
+              alt=""
+              fill
+              aria-hidden="true"
+              className="object-contain"
+            />
+          </div>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(217,119,6,0.22),transparent_48%),radial-gradient(circle_at_85%_60%,rgba(30,78,121,0.24),transparent_52%)]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0F0C0A]/95 via-[#111318]/85 to-[#0E1218]/75" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0F1218] via-transparent to-[#18110A]/70" />
         </div>
 
-        <div className="container-page relative z-10 py-24 sm:py-28 lg:py-36">
-          <div className="max-w-2xl">
-            <HeroEntrance>
-              <span className="inline-flex items-center gap-2 rounded-sm border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-steel-200 backdrop-blur-sm">
-                <Globe2 className="h-3.5 w-3.5" />
-                AP Plastic Industries · India · Global B2B Supply
-              </span>
-            </HeroEntrance>
+        <div className="container-page relative z-10 py-16 sm:py-24 lg:py-28">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            {/* Left Copy Column */}
+            <div className="lg:col-span-7">
+              <HeroEntrance>
+                <div className="inline-flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-amber-500/15 px-4 py-1.5 text-xs font-semibold tracking-[0.06em] text-amber-200 backdrop-blur-sm">
+                    <span aria-hidden="true">॥</span>
+                    श्री बालाजी महाराज की कृपा से
+                    <span aria-hidden="true">॥</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-sm border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-steel-200 backdrop-blur-sm">
+                    <Globe2 className="h-3.5 w-3.5" />
+                    AP Plastic Industries · India
+                  </span>
+                </div>
+              </HeroEntrance>
 
-            <HeroEntrance delay={0.08}>
-              <h1 className="mt-6 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
-                Precision Silicone &amp; Rubber Branding Solutions for the Global
-                Footwear Industry
-              </h1>
-            </HeroEntrance>
+              <HeroEntrance delay={0.08}>
+                <h1 className="mt-6 font-display text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
+                  Premium{" "}
+                  <span className="bg-gradient-to-r from-amber-200 via-yellow-100 to-steel-200 bg-clip-text text-transparent">
+                    3D Silicone &amp; Rubber
+                  </span>{" "}
+                  Footwear Branding Stickers
+                </h1>
+              </HeroEntrance>
 
-            <HeroEntrance delay={0.16}>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-                Manufacturing premium-quality customized silicone and rubber
-                logos, labels, and branding components for footwear manufacturers
-                worldwide.
-              </p>
-            </HeroEntrance>
+              <HeroEntrance delay={0.16}>
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+                  Custom-moulded raised 3D logos, embossed rubber shoe stickers,
+                  sandal &amp; slipper emblems crafted with precision tooling for
+                  footwear brands &amp; factories.
+                </p>
+              </HeroEntrance>
 
-            <HeroEntrance delay={0.24}>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/products"
-                  className="inline-flex items-center justify-center gap-2 rounded-sm bg-white px-6 py-3.5 text-sm font-semibold text-charcoal-950 transition-colors hover:bg-steel-100"
-                >
-                  Explore Our Products
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link href="/request-quote" className="btn-outline-light py-3.5">
-                  Request a Quote
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
+              <HeroEntrance delay={0.24}>
+                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                  <Link
+                    href="/customization"
+                    className="inline-flex items-center justify-center gap-2 rounded-sm bg-gradient-to-r from-amber-400 to-amber-300 px-6 py-3.5 text-sm font-semibold text-charcoal-950 shadow-[0_10px_30px_-10px_rgba(251,191,36,0.65)] transition-transform hover:-translate-y-0.5 hover:from-amber-300 hover:to-amber-200"
+                  >
+                    View 3D Sticker Gallery
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link href="/request-quote" className="btn-outline-light py-3.5">
+                    Request a Quote
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                  {whatsappUrl && (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-sm border border-emerald-400/35 bg-emerald-500/15 px-4 py-3.5 text-sm font-medium text-emerald-200 transition-colors hover:bg-emerald-500/25"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      WhatsApp
+                    </a>
+                  )}
+                </div>
+              </HeroEntrance>
+
+              <HeroEntrance delay={0.32}>
+                <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-amber-200/15 pt-6 text-xs">
+                  {phoneNumbers.map((num) => {
+                    const tel = buildTelUrl(num);
+                    return tel ? (
+                      <a
+                        key={num}
+                        href={tel}
+                        className="inline-flex items-center gap-2 font-medium text-amber-100/90 transition-colors hover:text-amber-300"
+                      >
+                        <Phone className="h-3.5 w-3.5 text-amber-300" />
+                        {num}
+                      </a>
+                    ) : null;
+                  })}
+                  <span className="text-white/60">
+                    Custom Tooling · Bulk B2B Supply · Made in India
+                  </span>
+                </div>
+              </HeroEntrance>
+            </div>
+
+            {/* Right Dramatic 3D Sticker Preview Card */}
+            <HeroEntrance delay={0.2} className="lg:col-span-5">
+              <div className="relative mx-auto max-w-md lg:max-w-none">
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-2 rounded-lg bg-gradient-to-tr from-amber-500/30 via-transparent to-steel-500/30 blur-2xl"
+                />
+                <div className="relative overflow-hidden rounded-md border border-amber-200/30 bg-[#14171D] shadow-[0_30px_70px_-20px_rgba(0,0,0,0.9)]">
+                  <div className="relative aspect-[4/3] w-full">
+                    <Image
+                      src="/images/stickers/stickers-3d-floating-hero.jpg"
+                      alt="3D floating multi-layered silicone and rubber footwear emblems in gold, obsidian black, white, and steel blue"
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between border-t border-white/10 bg-[#101318]/95 px-5 py-3.5">
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-300">
+                        Signature 3D Moulded Series
+                      </p>
+                      <p className="mt-0.5 text-sm font-medium text-white">
+                        Custom Multi-Layer Silicone &amp; Rubber
+                      </p>
+                    </div>
+                    <span className="rounded-sm border border-amber-300/35 bg-amber-500/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-amber-200">
+                      3D
+                    </span>
+                  </div>
+                </div>
               </div>
             </HeroEntrance>
+          </div>
+        </div>
+      </section>
 
-            <HeroEntrance delay={0.32}>
-              <div className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-white/15 pt-7 text-xs">
-                <div>
-                  <p className="font-semibold uppercase tracking-[0.12em] text-steel-200">
-                    Core Focus
-                  </p>
-                  <p className="mt-1 text-white/80">Silicone &amp; Rubber Logos</p>
-                </div>
-                <div>
-                  <p className="font-semibold uppercase tracking-[0.12em] text-steel-200">
-                    Production Model
-                  </p>
-                  <p className="mt-1 text-white/80">Custom Tooling &amp; Bulk</p>
-                </div>
-                <div>
-                  <p className="font-semibold uppercase tracking-[0.12em] text-steel-200">
-                    Origin
-                  </p>
-                  <p className="mt-1 text-white/80">Manufactured in India</p>
-                </div>
-              </div>
-            </HeroEntrance>
+      {/* 1B. INTERACTIVE 3D STICKER SHOWCASE STRIP */}
+      <section className="relative overflow-hidden border-b border-amber-200/10 bg-gradient-to-b from-[#0F1218] via-[#12161E] to-[#0E1117] py-20 text-white lg:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-0 h-96 w-96 rounded-full bg-amber-500/10 blur-[120px]"
+        />
+        <div className="container-page relative z-10">
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeader
+              eyebrow="3D Sticker Showcase"
+              title="Hover to Preview Our 3D Silicone & Rubber Designs"
+              description="Sharp bevelled relief, metallic-gold accents, and flexible matte textures tailored for athletic shoes, casual sneakers, sandals, and slippers."
+              inverted
+            />
+            <Link href="/customization" className="btn-outline-light shrink-0">
+              Full Sticker Gallery
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {STICKER_SHOWCASE_ITEMS.map((item, idx) => (
+              <FadeInSection key={item.id} delay={idx * 0.05}>
+                <Sticker3DCard
+                  title={item.title}
+                  category={item.category}
+                  description={item.description}
+                  finish={item.finish}
+                  image={item.image}
+                  theme="dark"
+                />
+              </FadeInSection>
+            ))}
           </div>
         </div>
       </section>
