@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white text-charcoal-900 font-sans selection:bg-steel-600 selection:text-white;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-charcoal-950;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-steel-600;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-charcoal-950 px-6 py-3 text-sm font-medium text-white transition-all duration-200 hover:bg-steel-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-charcoal-950/20 bg-white px-6 py-3 text-sm font-medium text-charcoal-950 transition-all duration-200 hover:border-charcoal-950 hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-white/30 bg-white/5 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal-950;
+  }
+
+  .input-field {
+    @apply w-full rounded-sm border border-surface-border bg-white px-3.5 py-2.5 text-sm text-charcoal-950 placeholder:text-charcoal-600/50 transition-colors focus:border-steel-600 focus:outline-none focus:ring-1 focus:ring-steel-600;
+  }
+
+  .label-field {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-charcoal-700;
+  }
+
+  .card-industrial {
+    @apply rounded-sm border border-surface-border bg-white transition-all duration-200 hover:border-charcoal-950/20 hover:shadow-card-hover;
+  }
+}
