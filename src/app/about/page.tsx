@@ -6,9 +6,9 @@ import { getCompanySettings } from "@/lib/data-store";
 import { SectionHeader } from "@/components/SectionHeader";
 
 export const metadata: Metadata = {
-  title: "About ABP — Footwear Branding Component Manufacturer India",
+  title: "About AP Plastic Industries — Footwear Branding Component Manufacturer India",
   description:
-    "Learn about ABP, an India-based manufacturer specializing in customized silicone and rubber logos, labels, and branding components for the global footwear industry.",
+    "Learn about AP Plastic Industries, an India-based manufacturer specializing in customized silicone and rubber logos, labels, and branding components for the global footwear industry.",
 };
 
 export const revalidate = 60;
@@ -23,9 +23,9 @@ export default async function AboutPage() {
         <div className="container-page grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionHeader
-              eyebrow="About ABP"
+              eyebrow="About AP Plastic Industries"
               title="Focused on Precision Silicone & Rubber Footwear Branding"
-              description="ABP is an India-based manufacturing partner dedicated to silicone and rubber stickers, logos, labels, and branding components tailored for global footwear manufacturers, exporters, and private-label brands."
+              description="AP Plastic Industries is an India-based manufacturing partner dedicated to silicone and rubber stickers, logos, labels, and branding components tailored for global footwear manufacturers, exporters, and private-label brands."
             />
             <div className="mt-6 rounded-sm border border-dashed border-charcoal-950/20 bg-white p-4 text-xs leading-relaxed text-charcoal-600">
               <strong className="text-charcoal-900">Editable Company Profile:</strong>{" "}
@@ -39,14 +39,14 @@ export default async function AboutPage() {
           <div className="lg:col-span-5">
             <div className="flex flex-col items-center justify-center rounded-sm border border-surface-border bg-white p-10 shadow-card">
               <Image
-                src="/images/abp-logo.jpg"
-                alt="ABP Brand Identity Logo"
+                src="/images/ap-logo.jpg"
+                alt="AP Plastic Industries Brand Identity Logo"
                 width={320}
                 height={240}
                 className="h-auto w-56 object-contain"
               />
               <p className="mt-4 text-center text-xs font-medium uppercase tracking-[0.16em] text-charcoal-600">
-                ABP · Brand Identity Mark
+                AP Plastic Industries · Brand Identity Mark
               </p>
             </div>
           </div>
@@ -79,7 +79,7 @@ export default async function AboutPage() {
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-charcoal-600">
               From initial buyer vector files to dedicated mould layouts and
-              physical sample approval, ABP structures every project to match
+              physical sample approval, AP Plastic Industries structures every project to match
               exact size, thickness, multi-colour, and texture specifications
               before scaling to bulk runs.
             </p>
@@ -109,7 +109,7 @@ export default async function AboutPage() {
               Commitment to International Customers
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-charcoal-600">
-              ABP is positioned to collaborate with global B2B buyers across{" "}
+              AP Plastic Industries is positioned to collaborate with global B2B buyers across{" "}
               {settings.exportMarkets.join(", ")} — providing clear English
               communication, structured RFQ handling, currency-flexible quotations
               (USD, EUR, INR), and organized export packing.
@@ -120,7 +120,7 @@ export default async function AboutPage() {
         <div className="container-page mt-14 flex flex-wrap items-center justify-between gap-4 rounded-sm border border-surface-border bg-surface-subtle p-8">
           <div>
             <h2 className="font-display text-2xl font-semibold text-charcoal-950">
-              Ready to Connect With ABP?
+              Ready to Connect With AP Plastic Industries?
             </h2>
             <p className="mt-1 text-sm text-charcoal-600">
               Reach out via our international contact form or dedicated RFQ page.

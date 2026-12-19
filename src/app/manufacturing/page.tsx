@@ -9,7 +9,7 @@ import { FadeInSection } from "@/components/MotionPrimitives";
 export const metadata: Metadata = {
   title: "Manufacturing Process — Raw Materials to Export Dispatch",
   description:
-    "Overview of ABP's footwear component manufacturing workflow: raw materials, design and mould development, production, quality inspection, packaging, and dispatch.",
+    "Overview of AP Plastic Industries' footwear component manufacturing workflow: raw materials, design and mould development, production, quality inspection, packaging, and dispatch.",
 };
 
 export default function ManufacturingPage() {
@@ -20,7 +20,7 @@ export default function ManufacturingPage() {
           <SectionHeader
             eyebrow="Manufacturing"
             title="Controlled Production Workflow for Footwear Branding Components"
-            description="Each stage below can be updated with verified facility photography, equipment notes, and inspection documentation as ABP publishes them."
+            description="Each stage below can be updated with verified facility photography, equipment notes, and inspection documentation as AP Plastic Industries publishes them."
           />
           <p className="mt-4 inline-block rounded-sm border border-steel-200 bg-steel-50 px-3 py-1.5 text-xs text-steel-800">
             Note: Placeholder fields mark areas intended for verified company-specific

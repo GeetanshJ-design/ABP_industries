@@ -1,16 +1,21 @@
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, FileDown, Shield } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone, FileDown, Shield } from "lucide-react";
 import { AbpLogo } from "./AbpLogo";
 import { CompanySettings } from "@/lib/types";
 import { PRODUCT_CATEGORIES } from "@/lib/site-config";
 import { buildMailtoUrl, buildWhatsappUrl } from "@/lib/env";
+import { buildTelUrl, splitPhoneNumbers } from "@/lib/utils";
 
 export function Footer({ settings }: { settings: CompanySettings }) {
-  const mailtoUrl = buildMailtoUrl(settings.businessEmail, "ABP Footwear Branding Enquiry");
+  const mailtoUrl = buildMailtoUrl(
+    settings.businessEmail,
+    "AP Plastic Industries Footwear Branding Enquiry"
+  );
   const whatsappUrl = buildWhatsappUrl(
     settings.whatsappNumber,
-    "Hello ABP, I would like to enquire about silicone and rubber footwear branding components."
+    "Hello AP Plastic Industries, I would like to enquire about silicone and rubber footwear branding components."
   );
+  const phoneNumbers = splitPhoneNumbers(settings.phoneNumber);
 
   return (
     <footer className="border-t border-charcoal-800 bg-charcoal-950 text-white">
@@ -117,6 +122,23 @@ export function Footer({ settings }: { settings: CompanySettings }) {
                     {settings.businessEmail}
                   </span>
                 )}
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-steel-200" />
+                <div className="flex flex-col gap-1">
+                  {phoneNumbers.map((num) => {
+                    const telUrl = buildTelUrl(num);
+                    return telUrl ? (
+                      <a key={num} href={telUrl} className="hover:text-white">
+                        {num}
+                      </a>
+                    ) : (
+                      <span key={num} className="text-white/60">
+                        {num}
+                      </span>
+                    );
+                  })}
+                </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-steel-200" />

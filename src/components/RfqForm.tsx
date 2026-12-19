@@ -116,7 +116,7 @@ export function RfqForm({ productNames }: { productNames: string[] }) {
           Quotation Request Submitted
         </h2>
         <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-charcoal-700">
-          ABP has recorded your specifications and optional design reference. Our
+          AP Plastic Industries has recorded your specifications and optional design reference. Our
           team will review your requirements and prepare your quotation.
         </p>
         <p className="mt-5 inline-block rounded-sm border border-steel-200 bg-white px-4 py-2 text-xs font-semibold tracking-[0.08em] text-steel-700">

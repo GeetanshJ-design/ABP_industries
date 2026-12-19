@@ -25,8 +25,8 @@ export function AbpLogo({
         )}
       >
         <Image
-          src="/images/abp-logo.jpg"
-          alt="ABP Brand Logo"
+          src="/images/ap-logo.jpg"
+          alt="AP Plastic Industries Logo"
           width={88}
           height={64}
           className="h-auto w-full object-contain"
@@ -36,16 +36,16 @@ export function AbpLogo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-display text-lg font-bold tracking-[0.12em]",
+            "font-display text-sm font-bold tracking-[0.06em] sm:text-base",
             isLight ? "text-white" : "text-charcoal-950"
           )}
         >
-          ABP
+          AP Plastic Industries
         </span>
         {showSubtitle && (
           <span
             className={cn(
-              "mt-0.5 text-[10px] font-medium uppercase tracking-[0.16em]",
+              "mt-0.5 text-[10px] font-medium uppercase tracking-[0.14em]",
               isLight ? "text-white/60" : "text-charcoal-600"
             )}
           >

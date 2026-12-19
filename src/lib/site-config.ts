@@ -1,21 +1,21 @@
 import { CompanySettings, CurrencyCode, Product, ProductCategory } from "./types";
 
 /**
- * Editable ABP configuration.
+ * Editable AP Plastic Industries configuration.
  * Replace placeholder values below (or via environment variables / Admin Dashboard)
  * with verified company details before production launch.
  */
 export const DEFAULT_COMPANY_SETTINGS: CompanySettings = {
-  brandName: "ABP",
-  legalName: "[EDITABLE: ABP Full Registered Company Name]",
+  brandName: "AP Plastic Industries",
+  legalName: "AP Plastic Industries",
   tagline: "Precision Silicone & Rubber Branding Components for Footwear",
   country: "India",
   businessEmail:
     process.env.NEXT_PUBLIC_COMPANY_EMAIL || "[EDITABLE: export@your-domain.com]",
   whatsappNumber:
-    process.env.NEXT_PUBLIC_COMPANY_WHATSAPP || "[EDITABLE: +91-XXXXXXXXXX]",
+    process.env.NEXT_PUBLIC_COMPANY_WHATSAPP || "+91 98915 56668",
   phoneNumber:
-    process.env.NEXT_PUBLIC_COMPANY_PHONE || "[EDITABLE: +91-XXXXXXXXXX]",
+    process.env.NEXT_PUBLIC_COMPANY_PHONE || "+91 98915 56668, +91 98737 38525",
   address: "[EDITABLE: Street Address, Industrial Area, City, State, PIN Code, India]",
   googleMapsUrl: "[EDITABLE: Google Maps Embed / Location URL]",
   workingHours: "[EDITABLE: Monday – Saturday, Business Hours IST]",
@@ -138,7 +138,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     shortDescription:
       "Textured rubber branding sticker engineered for high flexibility across curved shoe uppers and heel tabs.",
     fullDescription:
-      "Built for clean application during footwear assembly, ABP rubber shoe stickers combine raised lettering and surface knurling options with reliable flexibility across mesh, synthetic leather, and knit panels.",
+      "Built for clean application during footwear assembly, AP Plastic Industries rubber shoe stickers combine raised lettering and surface knurling options with reliable flexibility across mesh, synthetic leather, and knit panels.",
     material: "Moulded Rubber / Custom Elastomer Blend",
     finishOptions: ["Knurled Matte", "Satin", "Glossy Accent"],
     customizationOptions: [
@@ -510,6 +510,63 @@ export const MATERIAL_OPTIONS = [
   "Moulded Rubber",
   "Dual Silicone & Rubber Blend",
   "Not Sure — Need Recommendation",
+];
+
+export const STICKER_SHOWCASE_ITEMS = [
+  {
+    id: "stk-01",
+    title: "Athletic Heel & Side-Panel Stickers",
+    category: "Sports & Running Footwear",
+    description:
+      "Raised 3D silicone emblems engineered for curved heel counters and dynamic athletic upper panels.",
+    finish: "Matte / Dual-Bevel",
+    image: "/images/stickers/athletic-heel-stickers.jpg",
+  },
+  {
+    id: "stk-02",
+    title: "Striped & Grooved Strap Patches",
+    category: "Slides, Sandals & Slippers",
+    description:
+      "Flexible ribbed rubber stickers with stitch-channel borders suited for EVA, PU, and rubber straps.",
+    finish: "Embossed Matte",
+    image: "/images/stickers/strap-striped-stickers.jpg",
+  },
+  {
+    id: "stk-03",
+    title: "Heavy-Duty Crest & Shield Badges",
+    category: "Outdoor & Performance Shoes",
+    description:
+      "Multi-layer moulded rubber badges with sharp geometric ridges built for rugged footwear lines.",
+    finish: "Dual Matte / Gloss",
+    image: "/images/stickers/sports-shield-badges.jpg",
+  },
+  {
+    id: "stk-04",
+    title: "Hexagonal 3D Silicone Logos",
+    category: "Casual & Lifestyle Sneakers",
+    description:
+      "Crisp multi-colour raised silicone patches with fine micro-edge separation for private-label uppers.",
+    finish: "High-Definition 3D",
+    image: "/images/silicone-shoe-logo.jpg",
+  },
+  {
+    id: "stk-05",
+    title: "Flexible Knurled Rubber Stickers",
+    category: "Tongue & Quarter Branding",
+    description:
+      "Contoured rubber patches designed to bend cleanly across mesh, knit, and synthetic leather uppers.",
+    finish: "Knurled Texture",
+    image: "/images/rubber-shoe-sticker.jpg",
+  },
+  {
+    id: "stk-06",
+    title: "Sandal & Daily Slipper Logos",
+    category: "Open Footwear Collections",
+    description:
+      "Low-profile moulded logos offering bold legibility and reliable wear across everyday sandal and slipper lines.",
+    finish: "Two-Tone Satin",
+    image: "/images/sandal-slipper-logos.jpg",
+  },
 ];
 
 export const SEO_KEYWORDS = [

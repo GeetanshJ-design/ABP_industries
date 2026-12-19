@@ -98,7 +98,7 @@ export function ContactForm({ productNames }: { productNames: string[] }) {
           Enquiry Received
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-charcoal-700">
-          Thank you for contacting ABP. Your international enquiry has been logged
+          Thank you for contacting AP Plastic Industries. Your international enquiry has been logged
           successfully for review by our team.
         </p>
         <p className="mt-5 inline-block rounded-sm border border-steel-200 bg-white px-4 py-2 text-xs font-semibold tracking-[0.08em] text-steel-700">

@@ -59,7 +59,7 @@ export function AdminLoginForm({
           Admin Sign In
         </h1>
         <p className="mt-1.5 text-sm text-charcoal-600">
-          Manage ABP products, customer enquiries, RFQs, and company details.
+          Manage AP Plastic Industries products, customer enquiries, RFQs, and company details.
         </p>
 
         {!supabaseConfigured ? (
@@ -149,7 +149,7 @@ export function AdminLoginForm({
             className="inline-flex items-center gap-1.5 text-xs font-medium text-charcoal-600 hover:text-charcoal-950"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Return to ABP Website
+            Return to AP Plastic Industries Website
           </Link>
         </div>
       </div>

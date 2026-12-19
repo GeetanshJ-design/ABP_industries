@@ -20,7 +20,7 @@ export default async function RequestQuotePage() {
       <div className="container-page max-w-4xl">
         <SectionHeader
           eyebrow="Request for Quotation"
-          title="Get a Custom Bulk Quotation From ABP"
+          title="Get a Custom Bulk Quotation From AP Plastic Industries"
           description="Select your target product categories, share dimensions and material preferences, and optionally attach your artwork or reference logo."
         />
 

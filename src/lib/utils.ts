@@ -27,7 +27,19 @@ export function sanitizeFilename(name: string): string {
 export function generateReferenceId(prefix: "ENQ" | "RFQ"): string {
   const year = new Date().getUTCFullYear();
   const rand = Math.random().toString(36).slice(2, 7).toUpperCase();
-  return `ABP-${prefix}-${year}-${rand}`;
+  return `AP-${prefix}-${year}-${rand}`;
+}
+
+export function splitPhoneNumbers(raw: string): string[] {
+  return raw
+    .split(/[,;|/]+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+export function buildTelUrl(phone: string): string | null {
+  const cleaned = phone.replace(/[^\d+]/g, "");
+  return cleaned.replace(/\D/g, "").length >= 8 ? `tel:${cleaned}` : null;
 }
 
 export function formatDate(iso: string): string {

@@ -2,14 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Layers, Palette, Ruler, Shapes, Sparkles, Wrench, BadgeCheck } from "lucide-react";
-import { CUSTOMIZATION_CAPABILITIES, CUSTOMIZATION_STEPS } from "@/lib/site-config";
+import {
+  CUSTOMIZATION_CAPABILITIES,
+  CUSTOMIZATION_STEPS,
+  STICKER_SHOWCASE_ITEMS,
+} from "@/lib/site-config";
 import { SectionHeader } from "@/components/SectionHeader";
 import { FadeInSection } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Customization Capabilities — Custom Silicone & Rubber Logos",
   description:
-    "Explore ABP's custom footwear branding capabilities including custom shapes, sizes, colours, 3D relief designs, textures, and mould development.",
+    "Explore AP Plastic Industries' custom footwear branding capabilities including custom shapes, sizes, colours, 3D relief designs, textures, and mould development.",
 };
 
 const CAPABILITY_ICONS = [Shapes, Ruler, Palette, Layers, Sparkles, BadgeCheck, Wrench];
@@ -24,7 +28,7 @@ export default function CustomizationPage() {
             <SectionHeader
               eyebrow="Custom Manufacturing"
               title="Every Branding Component Built to Your Specification"
-              description="Share your artwork, target footwear substrate, and finish preferences. ABP manages tooling, sampling, and bulk manufacturing around your brand requirements."
+              description="Share your artwork, target footwear substrate, and finish preferences. AP Plastic Industries manages tooling, sampling, and bulk manufacturing around your brand requirements."
             />
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/request-quote" className="btn-primary">
@@ -80,6 +84,58 @@ export default function CustomizationPage() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Custom Sticker Style Gallery */}
+      <section className="border-b border-surface-border bg-surface-subtle py-20">
+        <div className="container-page">
+          <SectionHeader
+            eyebrow="Sticker Showcase"
+            title="Custom Silicone & Rubber Sticker Samples"
+            description="Representative footwear sticker and emblem styles across athletic shoes, sports runners, casual sneakers, sandals, and slippers. We develop custom moulds strictly from buyer-owned or officially authorized brand artwork."
+          />
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {STICKER_SHOWCASE_ITEMS.map((item, idx) => (
+              <FadeInSection key={item.id} delay={idx * 0.04}>
+                <div className="group flex h-full flex-col overflow-hidden rounded-sm border border-surface-border bg-white transition-all hover:border-charcoal-950/20 hover:shadow-card">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-surface-subtle">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-steel-600">
+                        {item.category}
+                      </span>
+                      <span className="rounded-sm bg-surface-subtle px-2 py-0.5 text-[10px] font-medium text-charcoal-700">
+                        {item.finish}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-display text-lg font-semibold text-charcoal-950">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-charcoal-600">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              </FadeInSection>
+            ))}
+          </div>
+
+          <p className="mt-8 rounded-sm border border-steel-200 bg-white px-5 py-3.5 text-xs leading-relaxed text-charcoal-600">
+            <strong className="text-charcoal-900">OEM &amp; Brand Artwork Policy:</strong>{" "}
+            Images above illustrate unbranded manufacturing capabilities. Custom brand
+            stickers and logos are manufactured exclusively against customer-supplied,
+            authorized artwork submitted via our RFQ form.
+          </p>
         </div>
       </section>
 

@@ -5,11 +5,12 @@ import { getCompanySettings, listProducts } from "@/lib/data-store";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ContactForm } from "@/components/ContactForm";
 import { buildMailtoUrl, buildWhatsappUrl, isPlaceholderValue } from "@/lib/env";
+import { buildTelUrl, splitPhoneNumbers } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Contact Us — International B2B Enquiry Form",
   description:
-    "Contact ABP in India for bulk silicone shoe logos, rubber shoe stickers, and custom footwear branding components. International B2B enquiry form.",
+    "Contact AP Plastic Industries in India for bulk silicone shoe logos, rubber shoe stickers, and custom footwear branding components. International B2B enquiry form.",
 };
 
 export const revalidate = 60;
@@ -20,11 +21,15 @@ export default async function ContactPage() {
     listProducts(),
   ]);
 
-  const mailtoUrl = buildMailtoUrl(settings.businessEmail, "ABP Footwear Branding Enquiry");
+  const mailtoUrl = buildMailtoUrl(
+    settings.businessEmail,
+    "AP Plastic Industries Footwear Branding Enquiry"
+  );
   const whatsappUrl = buildWhatsappUrl(
     settings.whatsappNumber,
-    "Hello ABP, I would like to discuss a B2B order for silicone/rubber footwear logos."
+    "Hello AP Plastic Industries, I would like to discuss a B2B order for silicone/rubber footwear logos."
   );
+  const phoneNumbers = splitPhoneNumbers(settings.phoneNumber);
   const mapsEmbedReady =
     !isPlaceholderValue(settings.googleMapsUrl) &&
     settings.googleMapsUrl.startsWith("https://");
@@ -33,7 +38,7 @@ export default async function ContactPage() {
     <div className="bg-surface-subtle pb-24 pt-12 sm:pt-16">
       <div className="container-page">
         <SectionHeader
-          eyebrow="Contact ABP"
+          eyebrow="Contact AP Plastic Industries"
           title="International B2B Enquiry Desk"
           description="Send us your product interest, estimated order quantity, and destination country. For artwork uploads and detailed dimensions, you can also use our dedicated RFQ form."
         />
@@ -129,7 +134,24 @@ export default async function ContactPage() {
                     <p className="text-xs font-semibold uppercase tracking-[0.08em] text-charcoal-600">
                       Phone
                     </p>
-                    <p className="mt-0.5 text-charcoal-700">{settings.phoneNumber}</p>
+                    <div className="mt-0.5 flex flex-col gap-1">
+                      {phoneNumbers.map((num) => {
+                        const telUrl = buildTelUrl(num);
+                        return telUrl ? (
+                          <a
+                            key={num}
+                            href={telUrl}
+                            className="font-medium text-charcoal-950 hover:text-steel-600"
+                          >
+                            {num}
+                          </a>
+                        ) : (
+                          <p key={num} className="text-charcoal-700">
+                            {num}
+                          </p>
+                        );
+                      })}
+                    </div>
                   </div>
                 </li>
 
@@ -166,7 +188,7 @@ export default async function ContactPage() {
               </div>
               {mapsEmbedReady ? (
                 <iframe
-                  title="ABP Company Location Map"
+                  title="AP Plastic Industries Company Location Map"
                   src={settings.googleMapsUrl}
                   className="h-56 w-full border-0"
                   loading="lazy"

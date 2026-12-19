@@ -25,10 +25,10 @@ export async function GET() {
     cover.drawRectangle({ x: 0, y: 0, width: 595.28, height: 841.89, color: charcoal });
     cover.drawRectangle({ x: 48, y: 690, width: 64, height: 6, color: steel });
 
-    cover.drawText("ABP", {
+    cover.drawText("AP PLASTIC INDUSTRIES", {
       x: 48,
       y: 715,
-      size: 40,
+      size: 28,
       font: fontBold,
       color: white,
     });
@@ -89,6 +89,13 @@ export async function GET() {
       font: fontRegular,
       color: rgb(0.75, 0.78, 0.82),
     });
+    cover.drawText(`Phone: ${settings.phoneNumber}`, {
+      x: 48,
+      y: 66,
+      size: 9.5,
+      font: fontRegular,
+      color: rgb(0.75, 0.78, 0.82),
+    });
     cover.drawText(`Address: ${settings.address}`, {
       x: 48,
       y: 84,
@@ -102,7 +109,7 @@ export async function GET() {
     let y = 780;
 
     const drawPageHeader = () => {
-      page.drawText("ABP  |  PRODUCT CATALOGUE", {
+      page.drawText("AP PLASTIC INDUSTRIES  |  PRODUCT CATALOGUE", {
         x: 48,
         y: 805,
         size: 9,
@@ -202,7 +209,7 @@ export async function GET() {
       status: 200,
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": 'attachment; filename="ABP-Footwear-Branding-Catalogue.pdf"',
+        "Content-Disposition": 'attachment; filename="AP-Plastic-Industries-Catalogue.pdf"',
         "Cache-Control": "no-store",
       },
     });

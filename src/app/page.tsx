@@ -84,7 +84,8 @@ export default async function HomePage() {
     "@type": "Organization",
     name: settings.brandName,
     url: SITE_URL,
-    logo: `${SITE_URL}/images/abp-logo.jpg`,
+    logo: `${SITE_URL}/images/ap-logo.jpg`,
+    telephone: settings.phoneNumber,
     description:
       "India-based B2B manufacturer of customized silicone and rubber logos, labels, and branding components for the global footwear industry.",
     address: {
@@ -120,7 +121,7 @@ export default async function HomePage() {
             <HeroEntrance>
               <span className="inline-flex items-center gap-2 rounded-sm border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-steel-200 backdrop-blur-sm">
                 <Globe2 className="h-3.5 w-3.5" />
-                ABP · India · Global B2B Supply
+                AP Plastic Industries · India · Global B2B Supply
               </span>
             </HeroEntrance>
 
@@ -188,7 +189,7 @@ export default async function HomePage() {
             <SectionHeader
               eyebrow="Manufacturing Capabilities"
               title="Dedicated branding components engineered for footwear production."
-              description="Based in India, ABP partners with footwear factories, exporters, and private-label brands seeking dependable silicone and rubber branding components produced to custom specifications."
+              description="Based in India, AP Plastic Industries partners with footwear factories, exporters, and private-label brands seeking dependable silicone and rubber branding components produced to custom specifications."
             />
 
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -212,7 +213,7 @@ export default async function HomePage() {
 
             <div className="mt-9 flex flex-wrap gap-4">
               <Link href="/about" className="btn-secondary">
-                About ABP
+                About AP Plastic Industries
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
@@ -292,7 +293,7 @@ export default async function HomePage() {
       <section className="border-b border-surface-border bg-white py-20 lg:py-24">
         <div className="container-page">
           <SectionHeader
-            eyebrow="Why Choose ABP"
+            eyebrow="Why Choose AP Plastic Industries"
             title="Engineered for Repeat B2B Footwear Programs"
             description="Practical manufacturing focus built around clear communication, controlled sampling, and reliable component delivery."
           />
@@ -455,7 +456,7 @@ export default async function HomePage() {
                   Built to Serve International Footwear Markets
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-charcoal-600">
-                  From India, ABP structures its enquiry, sampling, quotation
+                  From India, AP Plastic Industries structures its enquiry, sampling, quotation
                   (USD / EUR / INR), and export-packaging workflows to support
                   overseas B2B footwear buyers across major manufacturing and
                   trading hubs.

@@ -7,7 +7,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 export const metadata: Metadata = {
   title: "Product Catalogue — Silicone & Rubber Footwear Logos",
   description:
-    "Browse ABP's full B2B footwear branding catalogue: silicone shoe logos, rubber shoe stickers, 3D silicone labels, sandal stickers, slipper logos, and customized moulded labels.",
+    "Browse AP Plastic Industries' full B2B footwear branding catalogue: silicone shoe logos, rubber shoe stickers, 3D silicone labels, sandal stickers, slipper logos, and customized moulded labels.",
 };
 
 export const revalidate = 60;

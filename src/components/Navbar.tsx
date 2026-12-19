@@ -16,7 +16,11 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function Navbar({ brandName = "ABP" }: { brandName?: string }) {
+export function Navbar({
+  brandName = "AP Plastic Industries",
+}: {
+  brandName?: string;
+}) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 

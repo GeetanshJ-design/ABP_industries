@@ -23,7 +23,7 @@ export async function generateMetadata({
     title: product.name,
     description: product.shortDescription,
     openGraph: {
-      title: `${product.name} | ABP Footwear Branding`,
+      title: `${product.name} | AP Plastic Industries`,
       description: product.shortDescription,
       images: [product.imageUrl],
     },
@@ -53,7 +53,7 @@ export default async function ProductDetailPage({
     image: `${SITE_URL}${product.imageUrl}`,
     brand: {
       "@type": "Brand",
-      name: "ABP",
+      name: "AP Plastic Industries",
     },
     category: category?.name || "Footwear Branding Components",
     material: product.material,

@@ -17,11 +17,11 @@ export function FloatingContactActions({
 
   const whatsappUrl = buildWhatsappUrl(
     whatsappNumber,
-    "Hello ABP, I would like to request information about custom silicone/rubber footwear logos."
+    "Hello AP Plastic Industries, I would like to request information about custom silicone/rubber footwear logos."
   );
   const mailtoUrl = buildMailtoUrl(
     businessEmail,
-    "B2B Footwear Branding Enquiry — ABP"
+    "B2B Footwear Branding Enquiry — AP Plastic Industries"
   );
 
   return (

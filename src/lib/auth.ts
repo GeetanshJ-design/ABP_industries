@@ -47,7 +47,7 @@ export async function getAdminSession(): Promise<AdminSessionResult> {
         authorized: false,
         mode: "supabase",
         userEmail: user.email ?? null,
-        reason: "This account is not authorized to access the ABP admin dashboard.",
+        reason: "This account is not authorized to access the AP Plastic Industries admin dashboard.",
       };
     }
 
@@ -62,7 +62,7 @@ export async function getAdminSession(): Promise<AdminSessionResult> {
     return {
       authorized: true,
       mode: "local-preview",
-      userEmail: "local-preview@abp.local",
+      userEmail: "local-preview@ap-plastic.local",
     };
   }
 
